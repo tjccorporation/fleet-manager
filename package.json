@@ -2,7 +2,7 @@
   "name": "fleet-manager",
   "private": true,
   "version": "0.0.0",
-  "homepage": "https://makrodev.github.io/fleet-manager",
+  "homepage": "https://tjccorporation.github.io/fleet-manager",
   "type": "module",
   "scripts": {
     "dev": "vite",

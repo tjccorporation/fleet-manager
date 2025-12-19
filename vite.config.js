@@ -1,7 +1,18 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-})
+  base: '/fleet-manager/', // <--- ต้องตรงกับ GitHub Pages repository name
+  build: {
+    chunkSizeWarningLimit: 1000, // เพิ่ม limit เพื่อไม่ให้เตือน
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ['react', 'react-dom', 'react-router-dom'],
+          leaflet: ['leaflet', 'react-leaflet', 'react-leaflet-cluster']
+        }
+      }
+    }
+  }
+});
