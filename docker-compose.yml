@@ -1,0 +1,12 @@
+version: '3'
+services:
+  traccar:
+    image: traccar/traccar:latest
+    restart: always
+    ports:
+      - "8082:8082"  # Port สำหรับหน้าเว็บ Admin
+      - "5000-5150:5000-5150/tcp" # Port สำหรับรับค่าจาก GPS (TCP)
+      - "5000-5150:5000-5150/udp" # Port สำหรับรับค่าจาก GPS (UDP)
+    volumes:
+      - ./logs:/opt/traccar/logs
+      - ./traccar.xml:/opt/traccar/conf/traccar.xml
